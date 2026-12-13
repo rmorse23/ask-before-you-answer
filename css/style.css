@@ -1,0 +1,187 @@
+/* Ask Before You Answer — big, plain, high-contrast styles */
+:root {
+  --ink: #1a1a1a;
+  --muted: #4a4a4a;
+  --bg: #fbfaf7;
+  --card: #ffffff;
+  --line: #d9d6cf;
+  --accent: #1f4e8c;
+  --accent-ink: #ffffff;
+  --red: #b3261e;
+  --red-bg: #fdecea;
+  --yellow: #8a5a00;
+  --yellow-bg: #fff4d6;
+  --green: #1e6b3a;
+  --green-bg: #e7f5ec;
+  --todo-bg: #fff3b0;
+  --base: 20px;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: var(--base); }
+html.big { --base: 24px; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+main, header.site, footer.site {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+header.site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+header.site a.brand {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+h1 { font-size: 1.8rem; line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+h2 { font-size: 1.35rem; margin: 0 0 0.5rem; }
+h3 { font-size: 1.1rem; margin: 1rem 0 0.4rem; }
+p, li { max-width: 40rem; }
+
+section.block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin: 1rem 0;
+}
+
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+/* Placeholder text the student must replace in their own words */
+.todo {
+  background: var(--todo-bg);
+  border: 2px dashed #c9a400;
+  border-radius: 6px;
+  padding: 0.1rem 0.35rem;
+}
+
+dl.statement dt { font-weight: 700; margin-top: 0.75rem; }
+dl.statement dd { margin: 0.2rem 0 0; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.85rem 1.4rem;
+  min-height: 3.2rem;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+.btn.secondary { background: var(--card); color: var(--accent); }
+.btn.wide { display: block; width: 100%; }
+.btn:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 4px solid #f0b400;
+  outline-offset: 2px;
+}
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+.row .btn { flex: 1 1 12rem; }
+
+.small-btn {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Checker */
+textarea {
+  width: 100%;
+  min-height: 9rem;
+  font: inherit;
+  padding: 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+label.big { display: block; font-weight: 700; font-size: 1.15rem; margin-bottom: 0.4rem; }
+.hint { color: var(--muted); font-size: 0.9rem; margin: 0.4rem 0 0; }
+
+.result {
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin: 1rem 0;
+  border: 3px solid;
+}
+.result h2 { font-size: 1.6rem; margin: 0 0 0.4rem; }
+.result.scam { background: var(--red-bg); border-color: var(--red); }
+.result.scam h2 { color: var(--red); }
+.result.careful { background: var(--yellow-bg); border-color: #c98a00; }
+.result.careful h2 { color: var(--yellow); }
+.result.none { background: var(--green-bg); border-color: var(--green); }
+.result.none h2 { color: var(--green); }
+.result .do { font-weight: 700; font-size: 1.1rem; }
+.result ul { padding-left: 1.2rem; }
+.result li { margin: 0.4rem 0; }
+
+details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+}
+summary { font-weight: 700; cursor: pointer; }
+
+.setup input {
+  font: inherit;
+  width: 100%;
+  padding: 0.6rem;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  margin: 0.2rem 0 0.6rem;
+}
+
+.examples { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+
+footer.site {
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+footer.site .name { color: var(--ink); font-weight: 700; font-size: 1rem; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}

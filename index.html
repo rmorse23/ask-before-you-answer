@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask Before You Answer — a scam checker for my grandma</title>
+  <meta name="description" content="A simple, big-text scam checker that helps my grandma tell scam texts and calls from real ones.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="./">Ask Before You Answer</a>
+    <a class="btn secondary" href="check.html">Open the checker</a>
+  </header>
+
+  <main>
+    <h1>Ask Before You Answer</h1>
+
+    <!-- THE PROBLEM: write these three lines yourself, in your own words (no AI) -->
+    <section class="block" id="problem">
+      <div class="label">The problem</div>
+      <dl class="statement">
+        <dt>The problem:</dt>
+        <dd><span class="todo">WRITE IN YOUR OWN WORDS: what's slow, broken or missing, and for whom.</span></dd>
+
+        <dt>How I found it:</dt>
+        <dd><span class="todo">WRITE IN YOUR OWN WORDS: what you noticed and how you know it's real.</span></dd>
+
+        <dt>What "fixed" looks like:</dt>
+        <dd><span class="todo">WRITE IN YOUR OWN WORDS: how you'd know it worked.</span></dd>
+      </dl>
+    </section>
+
+    <!-- THE SOLUTION -->
+    <section class="block" id="solution">
+      <div class="label">The solution</div>
+      <h2>A scam checker built for my grandma</h2>
+      <p>
+        When a text or phone call seems strange, she opens the checker from an icon on her phone,
+        pastes in the message (or types what the caller asked for), and taps <strong>Check it</strong>.
+        In big, plain words it tells her:
+      </p>
+      <ul>
+        <li><strong>🔴 Likely a scam</strong>: don't reply, don't click, delete it.</li>
+        <li><strong>🟡 Be careful</strong>: call the company using the number on your card or bill, not the one in the message.</li>
+        <li><strong>🟢 No warning signs found</strong>: still check with family if money is involved.</li>
+      </ul>
+      <p>It also tells her <em>why</em>, and has big buttons to call or text me if she's unsure.</p>
+
+      <a class="btn wide" href="check.html">Open the Scam Checker</a>
+
+      <h3>What it checks</h3>
+      <ul>
+        <li><strong>Hard rules:</strong> requests for gift cards, crypto, wire transfers, verification codes, passwords or remote access to a computer are always flagged as a scam. Real companies don't ask for these.</li>
+        <li><strong>Warning signs:</strong> urgency and threats, prizes, "your account is locked," failed package deliveries, unpaid tolls, "new phone number" messages, requests to keep it secret, and more.</li>
+        <li><strong>Links:</strong> fake look-alike websites (like <code>usps-redelivery.com</code> or <code>amaz0n-help.net</code>), shortened links that hide where they go, and risky web addresses.</li>
+      </ul>
+      <p class="hint">
+        Privacy: the checker runs entirely on her phone. Nothing she types is sent anywhere or saved.
+      </p>
+
+      <h3>How this was made</h3>
+      <p class="hint">
+        The website's code was written with help from Claude Code (AI). The problem statement and the
+        "Did it work?" section are in my own words.
+      </p>
+    </section>
+
+    <!-- DID IT WORK? write this yourself after testing with your grandma -->
+    <section class="block" id="did-it-work">
+      <div class="label">Did it work?</div>
+      <dl class="statement">
+        <dt>How it was used, and by whom:</dt>
+        <dd><span class="todo">WRITE IN YOUR OWN WORDS after testing with your grandma.</span></dd>
+
+        <dt>Did it fix the problem? How do I know?</dt>
+        <dd><span class="todo">WRITE IN YOUR OWN WORDS: results, e.g. how many test messages she sorted correctly.</span></dd>
+
+        <dt>What I changed after testing:</dt>
+        <dd><span class="todo">WRITE IN YOUR OWN WORDS: at least one change based on what you saw.</span></dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="name"><span class="todo">YOUR FULL NAME</span></div>
+    <div>BMIS 235 Final Project · Gonzaga University</div>
+  </footer>
+</body>
+</html>

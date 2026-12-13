@@ -1,0 +1,11 @@
+{
+  "name": "Ask Before You Answer: Scam Checker",
+  "short_name": "Scam Check",
+  "start_url": "check.html",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#1f4e8c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
