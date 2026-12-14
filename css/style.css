@@ -1,5 +1,6 @@
 /* Ask Before You Answer: big, plain, high-contrast styles.
-   Blue is the site's own color. Red, amber and green are only ever used for answers. */
+   Blue is the site's own color. Red, amber and green are only ever used for answers.
+   The cross-stitch pictures (img/) are for my grandma: title, hoop and the flower border. */
 :root {
   color-scheme: light;
   --ink: #14213a;
@@ -59,13 +60,19 @@ a { color: var(--blue); }
 }
 .brand img { width: 1.7rem; height: 1.7rem; display: block; }
 
-.hero { background: var(--blue); color: #fff; }
-.hero .wrap { padding-top: 2.6rem; padding-bottom: 2.8rem; }
-.hero h1 {
-  font-size: clamp(2.3rem, 8vw, 4rem);
-  font-weight: 800; letter-spacing: -0.02em; line-height: 1.02;
+/* Cross-stitched strip of flowers and hearts */
+.stitched { height: 1.7rem; background: var(--blue-deep) url("../img/border.svg") center / auto 100% repeat-x; }
+
+/* Blue cloth with the little holes you stitch through */
+.hero {
+  color: #fff;
+  background: radial-gradient(circle, rgba(8, 28, 80, 0.4) 1px, transparent 1.5px) 0 0 / 8px 8px var(--blue);
 }
-.hero p { font-size: 1.2rem; margin: 0.9rem 0 1.5rem; max-width: 30rem; }
+.hero h1 img { display: block; width: 100%; max-width: 31rem; height: auto; }
+.hoop { display: block; width: 12.5rem; height: auto; margin: 2rem auto 0; }
+.hero .wrap { padding-top: 2.6rem; padding-bottom: 2.8rem; }
+.hero h1 { font-size: 2.3rem; font-weight: 800; }
+.hero p { font-size: 1.2rem; margin: 1.4rem 0 1.5rem; max-width: 30rem; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -81,7 +88,7 @@ a { color: var(--blue); }
 .btn.secondary:hover { background: var(--tint); border-color: var(--blue); }
 .btn.on-blue { background: #fff; color: var(--blue-deep); border-color: #fff; }
 .btn.on-blue:hover { background: var(--tint); border-color: var(--tint); }
-.btn.outline { background: transparent; color: #fff; border-color: #fff; }
+.btn.outline { background: var(--blue); color: #fff; border-color: #fff; }
 .btn.outline:hover { background: var(--blue-deep); border-color: #fff; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
@@ -134,7 +141,11 @@ a.small-btn { display: inline-flex; align-items: center; text-decoration: none; 
 .phone .answer span { display: block; background: var(--red-tint); padding: 0.6rem 0.75rem; }
 
 .answers { display: grid; gap: 1rem; margin-top: 2.6rem; padding: 0; list-style: none; }
-.answers li { border-radius: var(--radius); padding: 1.2rem; color: #fff; max-width: none; }
+/* Sewn-on patches */
+.answers li {
+  border-radius: var(--radius); padding: 1.5rem; color: #fff; max-width: none;
+  outline: 2px dashed rgba(255, 255, 255, 0.65); outline-offset: -0.55rem;
+}
 .answers .icon { margin-bottom: 0.7rem; }
 .answers h3 { font-size: 1.25rem; margin-bottom: 0.35rem; }
 .answers .red { background: var(--red); }
@@ -210,13 +221,16 @@ details li + li { margin-top: 0.35rem; }
 .examples { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
 /* ---------- Footer ---------- */
-footer.site { background: var(--blue-deep); color: #d5e0f5; padding: 1.8rem 0 2.2rem; }
+footer.site { background: var(--blue-deep); color: #d5e0f5; padding: 0 0 2.2rem; }
+footer.site .wrap { padding-top: 1.3rem; }
+footer.site .stitched { border-top: 0.5rem solid var(--blue-deep); box-sizing: content-box; }
 footer.site .name { color: #fff; font-weight: 750; font-size: 1.3rem; }
 footer.site a { color: #fff; }
 
 /* ---------- Wider screens ---------- */
 @media (min-width: 760px) {
-  .hero .wrap { padding-top: 3.4rem; padding-bottom: 3.6rem; }
+  .hero .wrap { padding-top: 2.6rem; padding-bottom: 2.6rem; display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
+  .hoop { width: 18rem; margin: 0; }
   .band { padding: 4rem 0; }
   .statement, .answers, .checks { grid-template-columns: repeat(3, 1fr); }
   .statement { gap: 2rem; }
