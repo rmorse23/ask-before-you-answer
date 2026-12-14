@@ -81,6 +81,9 @@ a { color: var(--blue); }
 .btn.secondary:hover { background: var(--tint); border-color: var(--blue); }
 .btn.on-blue { background: #fff; color: var(--blue-deep); border-color: #fff; }
 .btn.on-blue:hover { background: var(--tint); border-color: var(--tint); }
+.btn.outline { background: transparent; color: #fff; border-color: #fff; }
+.btn.outline:hover { background: var(--blue-deep); border-color: #fff; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
 .small-btn {
   font: inherit; font-weight: 600; font-size: 0.9rem;
