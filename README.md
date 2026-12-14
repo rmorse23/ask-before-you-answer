@@ -13,6 +13,3 @@ Everything runs in the browser. Nothing typed into the checker is sent anywhere 
 The family contact's name and number are saved only in that phone's browser, never in this repo.
 
 Plain HTML, no build step. Hosted on Cloudflare Workers.
-
-Claude Code (AI) wrote the code and the descriptions of how the checker works. The problem statement,
-"Did it work?" section and takeaways are in my own words.
