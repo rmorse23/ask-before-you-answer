@@ -193,5 +193,16 @@
     exWrap.appendChild(b);
   }
 
+  // ----- Presenting: opened from presentation.html -----
+  // Puts a sample text in the box and adds a button back to the slides.
+  if (location.hash === "#present") {
+    box.value = EXAMPLES[0].text;
+    const back = el("a", "small-btn", "Back to slides");
+    back.href = "presentation.html";
+    sizeBtn.before(back);
+    sizeBtn.hidden = true;
+    document.documentElement.classList.add("presenting");
+  }
+
   renderFamily();
 })();

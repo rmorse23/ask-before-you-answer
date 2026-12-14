@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentation: Ask Before You Answer</title>
+  <meta name="theme-color" content="#0d2c66">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Slides fill the screen. Text grows and shrinks with the projector. */
+    .slide { display: none; min-height: 100vh; min-height: 100dvh; flex-direction: column; font-size: clamp(12px, min(1.6vw, 2.72vh), 44px); }
+    .slide.on { display: flex; }
+    .slide > header { background: var(--blue-deep); color: #fff; padding: 1.1em 3.4em 1em; display: flex; justify-content: space-between; align-items: baseline; gap: 1em 2em; flex-wrap: wrap; }
+    .slide h1 { font-size: 2.9em; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+    .slide h1:focus { outline: none; }
+    .slide header span { color: #d5e0f5; font-weight: 600; }
+
+    .hub { flex: 1; display: grid; grid-template-columns: 1.7fr 1fr; gap: 3em; align-items: center; padding: 1.4em 3.4em 1.6em; }
+    .lines { display: grid; gap: 1.2em; }
+    .lines dt { color: var(--blue); font-weight: 800; font-size: 1.15em; margin-bottom: 0.1em; }
+    .lines dd { font-size: 1.32em; line-height: 1.34; max-width: 34em; }
+
+    .cards { display: grid; gap: 1.2em; }
+    .card { display: block; color: #fff; text-decoration: none; border-radius: 1em; padding: 1.6em 1.7em; background: var(--blue); }
+    .card.alt { background: var(--blue-deep); }
+    .card strong { display: flex; justify-content: space-between; align-items: center; gap: 0.5em; font-size: 2em; font-weight: 800; line-height: 1.1; margin-bottom: 0.25em; }
+    .card strong svg { width: 0.9em; height: 0.9em; flex: none; }
+    .card span { font-size: 1.1em; }
+    .card:hover, .card:focus-visible { outline: 0.28em solid #f2a900; outline-offset: 0.2em; border-radius: 1em; }
+
+    .takes { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3em; padding: 2.8em 3.4em 1.5em; align-content: center; }
+    .takes h2 { font-size: 1.4em; white-space: nowrap; color: var(--blue); margin-bottom: 0.5em; }
+    .takes p { font-size: 1.45em; line-height: 1.4; }
+    .back { padding: 0 3.4em 2.4em; }
+    .back a { display: inline-block; background: var(--blue); color: #fff; font-weight: 750; font-size: 1.1em; text-decoration: none; border-radius: 0.7em; padding: 0.7em 1.3em; }
+    .back a:hover { background: var(--blue-deep); }
+
+    @media (max-width: 700px) {
+      .takes h2 { white-space: normal; }
+      .slide { font-size: 16px; }
+      .slide > header, .hub, .takes { padding-left: 1.3em; padding-right: 1.3em; }
+      .back { padding-left: 1.3em; }
+      .hub, .takes { grid-template-columns: 1fr; gap: 2em; align-content: start; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- SLIDE 1: the slide you start on and keep coming back to -->
+    <section class="slide on" id="home">
+      <header><h1 tabindex="-1">Tre Morse</h1><span>BMIS 235 Final Project</span></header>
+      <div class="hub">
+        <dl class="lines">
+          <div>
+            <dt>The problem</dt>
+            <dd>My grandma sometimes gets suspicious texts saying she needs to click a link or provide personal information, and she has trouble knowing whether they are real.</dd>
+          </div>
+          <div>
+            <dt>How I found it</dt>
+            <dd>One time, my grandma received a suspicious text and wasn't sure if it was legitimate, so she asked me what she should do instead of risking clicking the link.</dd>
+          </div>
+          <div>
+            <dt>What "fixed" looks like</dt>
+            <dd>I would know it's fixed if she can paste a suspicious message into the website, understand the results, and know what steps to take without needing to ask someone else.</dd>
+          </div>
+        </dl>
+        <div class="cards">
+          <a class="card" href="check.html#present">
+            <strong>The solution <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></strong>
+            <span>Ask Before You Answer, the live scam checker</span>
+          </a>
+          <a class="card alt" href="#takeaways">
+            <strong>Takeaways <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></strong>
+            <span>What I learned, and what was hardest</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: takeaways, in your own words -->
+    <section class="slide" id="takeaways">
+      <header><h1 tabindex="-1">Takeaways</h1><span>Tre Morse</span></header>
+      <div class="takes">
+        <div>
+          <h2>What it made me think</h2>
+          <p><span class="todo">YOUR WORDS: what do you see differently now?</span></p>
+        </div>
+        <div>
+          <h2>My biggest lesson</h2>
+          <p><span class="todo">YOUR WORDS: what would you tell someone starting this tomorrow?</span></p>
+        </div>
+        <div>
+          <h2>The hardest part</h2>
+          <p><span class="todo">YOUR WORDS: what was hardest, and how did you get through it?</span></p>
+        </div>
+      </div>
+      <div class="back"><a href="#home">Back to the first slide</a></div>
+    </section>
+  </main>
+
+  <script>
+    // Slides follow the address (#home, #takeaways), so the browser's Back button works too.
+    (function () {
+      function show(focus) {
+        var id = location.hash === "#takeaways" ? "takeaways" : "home";
+        document.querySelectorAll(".slide").forEach(function (s) { s.classList.toggle("on", s.id === id); });
+        window.scrollTo(0, 0);
+        if (focus) document.querySelector("#" + id + " h1").focus({ preventScroll: true });
+      }
+      window.addEventListener("hashchange", function () { show(true); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") location.hash = "#home"; });
+      show(false);
+    })();
+  </script>
+</body>
+</html>

@@ -50,6 +50,9 @@ a { color: var(--blue); }
   display: flex; align-items: center; justify-content: space-between;
   gap: 1rem; min-height: 3.4rem;
 }
+/* While presenting, the Back to slides button stays on screen */
+.presenting .top { position: sticky; top: 0; z-index: 2; }
+.presenting .result { scroll-margin-top: 4.4rem; }
 .brand {
   display: inline-flex; align-items: center; gap: 0.5rem;
   color: #fff; font-weight: 700; text-decoration: none;
@@ -86,6 +89,8 @@ a { color: var(--blue); }
   background: #fff; color: var(--ink); cursor: pointer;
 }
 .small-btn:hover { border-color: var(--blue); }
+a.small-btn { display: inline-flex; align-items: center; text-decoration: none; }
+[hidden] { display: none !important; }
 .top .small-btn { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.55); white-space: nowrap; }
 .top .small-btn:hover { border-color: #fff; }
 
