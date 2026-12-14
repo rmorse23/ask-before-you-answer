@@ -10,15 +10,15 @@
   const VERDICT = {
     scam: {
       heading: "This looks like a SCAM",
-      todo: "Do not reply. Do not tap any links. Do not call any numbers in it. Delete it.",
+      todo: ["Do not reply.", "Do not tap any links.", "Do not call any numbers in it.", "Delete it."],
     },
     careful: {
       heading: "Be careful",
-      todo: "Don't use the links or phone numbers in this message. If it's about an account or a bill, call the number on your card, bill or the company's real website.",
+      todo: ["Do not tap any links.", "Do not call any numbers in it.", "Is it about a bill or account? Call the number on your card or bill."],
     },
     none: {
       heading: "No warning signs found",
-      todo: "That doesn't mean it's safe for sure. If it asks for money or personal information, check with family first.",
+      todo: ["It could still be a scam.", "Does it ask for money or personal information? Ask family first."],
     },
   };
 
@@ -78,7 +78,10 @@
     card.appendChild(heading);
     const body = el("div", "body");
     card.appendChild(body);
-    body.appendChild(el("p", "do", v.todo));
+    body.appendChild(el("h3", null, "What to do now"));
+    const steps = el("ul", "do");
+    for (const step of v.todo) steps.appendChild(el("li", null, step));
+    body.appendChild(steps);
 
     if (result.reasons.length) {
       body.appendChild(el("h3", null, "Why"));

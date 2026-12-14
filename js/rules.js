@@ -23,27 +23,27 @@
   const HARD_RULES = [
     {
       title: "Asks you to pay with gift cards",
-      explain: "Real companies, banks and government offices never ask for payment in gift cards.",
+      explain: "Real companies never ask to be paid in gift cards.",
       test: (t) =>
         /\bgift\s*-?\s*cards?\b|\b(itunes|google\s*play|steam|razer\s*gold)\s+cards?\b/i.test(t) &&
         /\b(buy|purchase|pay|send|get|pick\s*up|scratch|codes?|numbers?|back\s+of)\b/i.test(t),
     },
     {
       title: "Asks for Bitcoin or crypto",
-      explain: "Being told to pay with Bitcoin, crypto or a Bitcoin ATM is a sure sign of a scam.",
+      explain: "Real companies and banks don't ask to be paid this way.",
       test: (t) =>
         /\b(bitcoin|btc|crypto(currency)?|usdt|tether|ethereum|coin\s*atm|wallet\s+address)\b/i.test(t) &&
         /\b(pay|send|deposit|transfer|buy|atm|wallet|scan)\b/i.test(t),
     },
     {
       title: "Asks for a wire transfer",
-      explain: "Scammers ask for wire transfers because the money can't be gotten back.",
+      explain: "Once you wire money, you can't get it back.",
       test: (t) =>
         /\b(wire\s+(transfer|the\s+money|money|funds|it)|western\s+union|moneygram|money\s*gram)\b/i.test(t),
     },
     {
       title: "Asks you to share a code sent to your phone",
-      explain: "Those codes are the key to your accounts. Never read them to anyone or send them to anyone.",
+      explain: "That code opens your account. Never share it.",
       test: (t) =>
         !NEGATED_ASK.test(t) &&
         (/\b(send|text|tell|read|give|forward|reply\s+with|share)\b[^.!?\n]{0,30}\b(code|pin|passcode|one[-\s]?time)\b/i.test(t) ||
@@ -51,7 +51,7 @@
     },
     {
       title: "Asks for passwords or personal numbers",
-      explain: "Real companies don't ask for your password, Social Security number or full card number by text or phone.",
+      explain: "Real companies don't ask for these by text or phone.",
       test: (t) =>
         !NEGATED_ASK.test(t) &&
         /\b(password|social\s+security(\s+number)?|ssn|bank\s+account\s+number|routing\s+number|(credit|debit)\s+card\s+number|card\s+number|medicare\s+(number|card)|pin\s+number|maiden\s+name)\b/i.test(t) &&
@@ -59,7 +59,7 @@
     },
     {
       title: "Wants to get into your computer",
-      explain: "Real tech support never contacts you first and asks to take control of your computer.",
+      explain: "Real tech support never contacts you first.",
       test: (t) =>
         /\b(anydesk|teamviewer|ultraviewer|logmein|screen\s*connect|remote\s+(access|desktop|control|support))\b/i.test(t) ||
         /\blet\s+(me|us)\s+(into|access)\s+your\s+(computer|pc|laptop)\b/i.test(t) ||
@@ -67,7 +67,7 @@
     },
     {
       title: "A family member \"in trouble\" who needs money",
-      explain: "Scammers pretend to be a grandchild in jail, in the hospital or in an accident. Hang up and call that person yourself.",
+      explain: "Hang up. Then call that person yourself.",
       test: (t) =>
         /\b(grandma|grandpa|grandmother|grandfather|nana|papa|granny|it'?s\s+me)\b/i.test(t) &&
         /\b(jail|bail|arrested|accident|hospital|lawyer|attorney|in\s+trouble|stuck|stranded)\b/i.test(t) &&
@@ -80,19 +80,19 @@
     {
       points: 3,
       title: "Threatens arrest or legal trouble",
-      explain: "Government offices and police don't threaten people by text or phone to get paid.",
+      explain: "Police and government offices don't demand money by text or phone.",
       test: (t) => /\b(arrest(ed)?|warrant|police|sheriff|lawsuit|legal\s+action|court|deport(ed|ation)?|jail|prosecut\w*|suspend(ed)?\s+your\s+(license|benefits|social))\b/i.test(t),
     },
     {
       points: 2,
       title: "Rushes you",
-      explain: "Scammers rush you so you don't stop and think. Real problems can wait for a phone call.",
+      explain: "Scammers rush you so you don't stop and think.",
       test: (t) => /\b(urgent(ly)?|immediately|right\s+away|right\s+now|asap|within\s+\d+\s+(hours?|hrs?|minutes?|days?)|today\s+only|final\s+(notice|warning|attempt|reminder)|last\s+(chance|warning|notice)|act\s+(now|fast)|expires?\s+(today|soon|in)|as\s+soon\s+as\s+possible)\b/i.test(t),
     },
     {
       points: 3,
       title: "Says there's a problem with your account",
-      explain: "\"Your account is locked\" or \"unusual activity\" messages are a common trick. Call the number on your card instead.",
+      explain: "This is a common trick. Call the number on your card instead.",
       test: (t) =>
         /\b(verify|confirm|update|validate|unlock|reactivate|restore)\b[^.!?\n]{0,30}\b(account|identity|information|info|details|payment|billing)\b/i.test(t) ||
         /\b(account|card)\b[^.!?\n]{0,30}\b(locked|suspended|disabled|frozen|restricted|compromised|on\s+hold|deactivated)\b/i.test(t) ||
@@ -101,13 +101,13 @@
     {
       points: 3,
       title: "Says you won something",
-      explain: "If you didn't enter a contest, you didn't win one. Real prizes never ask you to pay a fee.",
+      explain: "If you didn't enter a contest, you didn't win one.",
       test: (t) => /\b(you('?ve|\s+have)?\s+won|winner|prize|lottery|sweepstakes|jackpot|claim\s+(your|now)|free\s+(gift|iphone|money|cash)|congratulations|selected\s+to\s+receive|cash\s+reward)\b/i.test(t),
     },
     {
       points: 3,
       title: "Says a package couldn't be delivered",
-      explain: "Fake delivery texts are one of the most common scams. Check deliveries in the store's own app or website instead.",
+      explain: "Fake delivery texts are very common. Check with the store instead.",
       test: (t) =>
         /\b(package|parcel|delivery|shipment|usps|fedex|ups|dhl|postal)\b/i.test(t) &&
         /\b(fail(ed)?|held|hold|unable|could\s+not|couldn'?t|incomplete|re-?deliver(y)?|address|customs\s+fee|undeliverable|returned\s+to\s+sender)\b/i.test(t),
@@ -115,7 +115,7 @@
     {
       points: 3,
       title: "Says you owe a toll, fine or bill",
-      explain: "Fake unpaid-toll and late-fee texts are very common. Look up what you owe on the real website yourself.",
+      explain: "Fake bill texts are very common. Don't pay from a message.",
       test: (t) =>
         /\b(unpaid|outstanding|overdue|past\s+due)\b[^.!?\n]{0,30}\b(toll|tolls|balance|fee|fine|invoice|bill|ticket|charges?)\b/i.test(t) ||
         /\btoll\s+(balance|services?|road|payment)\b|\be-?z\s?-?pass\b|\bfastrak\b/i.test(t),
@@ -123,7 +123,7 @@
     {
       points: 3,
       title: "Says there's a charge or order you didn't make",
-      explain: "Fake \"you were charged\" messages try to scare you into calling them. Check your account in the real app or call the number on your card.",
+      explain: "This is meant to scare you. Call the number on your card instead.",
       test: (t) =>
         /\b(did\s*n'?t|did\s+not)\s+(authori[sz]e|make|place|recogni[sz]e|order)\b/i.test(t) ||
         /\b(charge|order|purchase|subscription|payment)\b[^.!?\n]{0,40}\b(was|has\s+been|have\s+been)\s+(made|placed|charged|renewed|processed|approved)\b/i.test(t),
@@ -131,55 +131,55 @@
     {
       points: 2,
       title: "Offers a refund you didn't expect",
-      explain: "\"We owe you a refund\" is a common way to get your bank information.",
+      explain: "This is a common way to get your bank information.",
       test: (t) => /\b(refund|overpaid|overpayment|you\s+are\s+owed|reimbursement|rebate)\b/i.test(t),
     },
     {
       points: 3,
       title: "Says it's family on a \"new number\"",
-      explain: "Scammers pretend to be a grandchild or child with a new phone. Call that person on the number you already have.",
+      explain: "Call that person on the number you already have.",
       test: (t) => /\b(new\s+(phone|number|cell)|lost\s+my\s+phone|broke\s+my\s+phone|this\s+is\s+my\s+new\s+number|my\s+phone\s+(broke|died|is\s+broken))\b/i.test(t),
     },
     {
       points: 3,
       title: "Asks you to keep it a secret",
-      explain: "Scammers tell you not to tell family because family would stop them.",
+      explain: "Scammers don't want your family to stop them.",
       test: (t) => /\b(don'?t|do\s+not)\s+tell\s+(mom|dad|my\s+(mom|dad|parents)|anyone|anybody|the\s+family|your\s+family)\b|\bkeep\s+(this|it)\s+(a\s+)?(secret|between\s+us|quiet|private)\b/i.test(t),
     },
     {
       points: 3,
       title: "Asks you to send money through an app",
-      explain: "Money sent on Zelle, Cash App or Venmo usually can't be gotten back. Only send money to people you know and have called.",
+      explain: "Money sent this way is very hard to get back.",
       test: (t) => /\b(zelle|cash\s*app|venmo|paypal)\b/i.test(t) && /\b(send|pay|transfer)\b/i.test(t),
     },
     {
       points: 2,
       title: "Wants to move the chat to another app",
-      explain: "Scammers move people to WhatsApp or Telegram where they're harder to track.",
+      explain: "Scammers do this so they're harder to catch.",
       test: (t) => /\b(whatsapp|telegram|signal\s+app|(text|message|contact)\s+me\s+on)\b/i.test(t),
     },
     {
       points: 2,
       title: "Promises easy money or a job",
-      explain: "Unexpected job offers and \"guaranteed\" investments are common scams.",
+      explain: "Surprise job offers are often scams.",
       test: (t) => /\b(work\s+from\s+home|easy\s+money|earn\s+\$?\d+|guaranteed\s+(return|profit|income)|double\s+your\s+money|investment\s+opportunit\w+|trading\s+(platform|signals?)|part-?time\s+job|remote\s+job\s+offer|recruiter)\b/i.test(t),
     },
     {
       points: 3,
       title: "Tells you to reply \"Y\" or copy a link",
-      explain: "This is a trick to get around your phone's protection against bad links.",
+      explain: "This is a trick to get you to open a bad link.",
       test: (t) => /\breply\s+["“'‘]?y["”'’]?(\s|$|[.,!])/i.test(t) || /\b(copy|reopen|re-open)\s+(the\s+|this\s+)?link\b|\bopen\s+(it|the\s+link)\s+in\s+(your|the)\s+browser\b/i.test(t),
     },
     {
       points: 1,
       title: "Asks for money",
-      explain: "Any message asking for money deserves a phone call to check first.",
+      explain: "Call and check before you send anything.",
       test: (t) => /\$\s?\d|\b\d+\s?(dollars|usd)\b/i.test(t) && /\b(pay|send|fee|owe|due|deposit|charge)\b/i.test(t),
     },
     {
       points: 1,
       title: "Gives you a number to call",
-      explain: "Don't call numbers in the message. Use the number on your card, bill or the company's real website.",
+      explain: "Don't call it. Use the number on your card or bill.",
       test: (t) =>
         /\b(call|contact)\b[^.!?\n]{0,25}\b(us|our|this\s+number|the\s+number|immediately|now|support|helpline|hotline)\b/i.test(t) &&
         /\(?\b\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/.test(t),
@@ -187,7 +187,7 @@
     {
       points: 1,
       title: "Doesn't use your name",
-      explain: "\"Dear customer\" means they don't actually know who you are.",
+      explain: "They may not know who you are.",
       test: (t) => /\bdear\s+(customer|user|member|client|valued|sir|madam|account\s+holder)\b/i.test(t),
     },
   ];
@@ -302,7 +302,7 @@
       const host = link.host;
       if (link.ip) {
         points += 3;
-        reasons.push({ title: "Link is just numbers", explain: `"${host}" is a bare number address. Real companies use their name in links.` });
+        reasons.push({ title: "Link is just numbers", explain: "Real companies use their name in links." });
         continue;
       }
       const brand = lookalikeBrand(host) || (link.hostIasL !== host ? lookalikeBrand(link.hostIasL) : null);
@@ -310,34 +310,34 @@
         points += 4;
         reasons.push({
           title: "Fake look-alike website",
-          explain: `"${host}" pretends to be ${brand.toUpperCase()} but isn't their real website (${OFFICIAL[brand][0]}).`,
+          explain: `"${host}" is not the real website. The real one is ${OFFICIAL[brand][0]}.`,
         });
       }
       if (SHORTENERS.has(host)) {
         points += 2;
-        reasons.push({ title: "Shortened link", explain: `"${host}" links hide where they really go.` });
+        reasons.push({ title: "Shortened link", explain: "This link hides where it really goes." });
       }
       const tld = host.split(".").pop();
       if (RISKY_TLDS.has(tld)) {
         points += 2;
-        reasons.push({ title: "Risky web address", explain: `Web addresses ending in ".${tld}" are often used by scammers.` });
+        reasons.push({ title: "Risky web address", explain: `Scammers often use addresses ending in ".${tld}".` });
       }
       if (/(^|\.)xn--/.test(host)) {
         points += 3;
-        reasons.push({ title: "Disguised web address", explain: `"${host}" uses special letters to look like a different website.` });
+        reasons.push({ title: "Disguised web address", explain: "It uses odd letters to look like a different website." });
       }
       if (/toll|e-?zpass|fastrak/.test(host) && !/\.gov$/.test(host)) {
         points += 2;
-        reasons.push({ title: "Toll-payment link in a text", explain: "Toll agencies' real sites are best reached by typing the address yourself, not from a text." });
+        reasons.push({ title: "Toll-payment link in a text", explain: "Don't pay a toll from a text." });
       }
       const mainLabel = registrableDomain(host).split(".")[0];
       if (!brand && ((mainLabel.match(/-/g) || []).length >= 2 || (mainLabel.match(/\d/g) || []).length >= 3)) {
         points += 1;
-        reasons.push({ title: "Strange web address", explain: `"${host}" has lots of dashes or numbers, which real companies rarely use.` });
+        reasons.push({ title: "Strange web address", explain: "Real companies rarely use this many dashes or numbers." });
       }
       if (/@/.test(link.raw)) {
         points += 3;
-        reasons.push({ title: "Tricky link", explain: "This link uses an @ sign to hide where it really goes." });
+        reasons.push({ title: "Tricky link", explain: "This link hides where it really goes." });
       }
     }
     return { points, reasons, count: seen.size };
@@ -375,12 +375,12 @@
         score += 1;
         reasons.push({
           title: `Claims to be from ${who[0].toUpperCase() === who[0] ? who[0] : who[0][0].toUpperCase() + who[0].slice(1)}`,
-          explain: "Scammers pretend to be well-known companies. Contact the company yourself using their real number or app.",
+          explain: "Scammers pretend to be companies you know.",
         });
       }
       if (links.count > 0) {
         score += 1;
-        reasons.push({ title: "Has a link", explain: "Don't tap links in unexpected messages. Go to the website yourself instead." });
+        reasons.push({ title: "Has a link", explain: "Don't tap it." });
       }
     }
 

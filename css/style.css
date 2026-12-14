@@ -158,6 +158,10 @@ textarea::placeholder, input::placeholder { color: #5f6b84; opacity: 1; }
 textarea:focus, input:focus { border-color: var(--blue); }
 .hint { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
 
+.steps { margin: 0 0 1.2rem; padding-left: 1.4rem; }
+.steps li + li { margin-top: 0.5rem; }
+.steps li::marker { font-weight: 800; color: var(--blue); }
+
 .row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1rem; }
 .row .btn { flex: 1 1 9rem; }
 .row .btn.main { flex-grow: 3; font-size: 1.25rem; min-height: 3.6rem; }
@@ -176,12 +180,14 @@ textarea:focus, input:focus { border-color: var(--blue); }
   background: var(--tone); color: #fff; padding: 1rem 1.1rem; font-size: 1.6rem;
 }
 .result .body { padding: 1.1rem; }
-.result .do { font-weight: 700; font-size: 1.2rem; line-height: 1.4; }
 .result h3 { margin: 1.3rem 0 0.2rem; color: var(--tone); }
+.result h3:first-child { margin-top: 0; }
 .result ul { list-style: none; padding: 0; }
 .result li { padding: 0.7rem 0; }
 .result li + li { border-top: 2px solid rgba(20, 33, 58, 0.12); }
 .result li strong { display: block; }
+.result ul.do { list-style: disc; padding-left: 1.3rem; font-weight: 700; font-size: 1.2rem; line-height: 1.35; }
+.result ul.do li { padding: 0.25rem 0; border: 0; }
 
 #family { margin-top: 1.2rem; }
 #family h2 { font-size: 1.3rem; }
