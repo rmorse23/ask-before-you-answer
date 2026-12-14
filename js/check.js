@@ -9,17 +9,24 @@
 
   const VERDICT = {
     scam: {
-      heading: "🔴 This looks like a SCAM",
+      heading: "This looks like a SCAM",
       todo: "Do not reply. Do not tap any links. Do not call any numbers in it. Delete it.",
     },
     careful: {
-      heading: "🟡 Be careful",
+      heading: "Be careful",
       todo: "Don't use the links or phone numbers in this message. If it's about an account or a bill, call the number on your card, bill or the company's real website.",
     },
     none: {
-      heading: "🟢 No warning signs found",
+      heading: "No warning signs found",
       todo: "That doesn't mean it's safe for sure. If it asks for money or personal information, check with family first.",
     },
+  };
+
+  // Each answer has its own shape as well as its own color.
+  const ICONS = {
+    scam: '<path d="M15 3h18l12 12v18L33 45H15L3 33V15z" fill="#fff"/><path d="M24 12v15M24 34v2" stroke="#b3201a" stroke-width="5" stroke-linecap="round"/>',
+    careful: '<path d="M24 5 45 42H3z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M24 18v11M24 35.5v1" stroke="#8a5200" stroke-width="5" stroke-linecap="round"/>',
+    none: '<circle cx="24" cy="24" r="21" fill="#fff"/><path d="M24 22v13M24 13v1" stroke="#1b6b3c" stroke-width="5" stroke-linecap="round"/>',
   };
 
   const EXAMPLES = [
@@ -65,19 +72,24 @@
     }
     const v = VERDICT[result.level];
     const card = el("section", "result " + result.level);
-    card.appendChild(el("h2", null, v.heading));
-    card.appendChild(el("p", "do", v.todo));
+    const heading = el("h2");
+    heading.innerHTML = '<svg class="icon" viewBox="0 0 48 48" aria-hidden="true">' + ICONS[result.level] + "</svg>";
+    heading.appendChild(el("span", null, v.heading));
+    card.appendChild(heading);
+    const body = el("div", "body");
+    card.appendChild(body);
+    body.appendChild(el("p", "do", v.todo));
 
     if (result.reasons.length) {
-      card.appendChild(el("h3", null, "Why:"));
+      body.appendChild(el("h3", null, "Why"));
       const ul = el("ul");
       for (const r of result.reasons) {
         const li = el("li");
-        li.appendChild(el("strong", null, r.title + ". "));
+        li.appendChild(el("strong", null, r.title));
         li.appendChild(document.createTextNode(r.explain));
         ul.appendChild(li);
       }
-      card.appendChild(ul);
+      body.appendChild(ul);
     }
     resultEl.appendChild(card);
     card.setAttribute("tabindex", "-1");
@@ -119,11 +131,11 @@
     }
     hint.textContent = "";
     const name = c.name || "family";
-    const call = el("a", "btn", "📞 Call " + name);
+    const call = el("a", "btn", "Call " + name);
     call.href = "tel:" + c.phone;
     const msg = box.value.trim();
     const body = "Can you check this message for me?" + (msg ? "\n\n" + msg.slice(0, 600) : "");
-    const text = el("a", "btn secondary", "💬 Text " + name);
+    const text = el("a", "btn secondary", "Text " + name);
     text.href = "sms:" + c.phone + "?&body=" + encodeURIComponent(body);
     wrap.append(call, text);
   }

@@ -3,86 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scam Checker — Ask Before You Answer</title>
-  <meta name="theme-color" content="#1f4e8c">
+  <title>Scam Checker: Ask Before You Answer</title>
+  <meta name="theme-color" content="#0d2c66">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Scam Check">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site">
-    <a class="brand" href="./">Ask Before You Answer</a>
-    <button class="small-btn" id="text-size" type="button" aria-pressed="false">Bigger text</button>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="icon.svg" alt="">Ask Before You Answer</a>
+      <button class="small-btn" id="text-size" type="button" aria-pressed="false">Bigger text</button>
+    </div>
   </header>
 
   <main>
-    <h1>Is this a scam?</h1>
+    <div class="checker">
+      <div class="wrap">
+        <h1>Is this a scam?</h1>
 
-    <form id="check-form">
-      <label class="big" for="message">Paste the message here</label>
-      <textarea id="message" name="message" autocomplete="off"
-        placeholder="Press and hold here, then tap Paste."></textarea>
-      <p class="hint">On a phone call? Type what the caller is asking you to do.</p>
-      <div class="row">
-        <button class="btn" type="submit">Check it</button>
-        <button class="btn secondary" type="button" id="clear">Clear</button>
+        <form id="check-form" class="panel">
+          <label class="big" for="message">Paste the message here</label>
+          <textarea id="message" name="message" autocomplete="off"
+            placeholder="Press and hold here, then tap Paste."></textarea>
+          <p class="hint">On a phone call? Type what the caller is asking you to do.</p>
+          <div class="row">
+            <button class="btn main" type="submit">Check it</button>
+            <button class="btn secondary" type="button" id="clear">Clear</button>
+          </div>
+        </form>
+
+        <div id="result" aria-live="polite"></div>
+
+        <section class="panel" id="family">
+          <h2>Not sure? Ask family first.</h2>
+          <div class="row" id="family-buttons"></div>
+          <p class="hint" id="family-hint"></p>
+        </section>
       </div>
-    </form>
+    </div>
 
-    <div id="result" aria-live="polite"></div>
+    <div class="more">
+      <div class="wrap">
+        <details>
+          <summary>Hang up right away if the caller…</summary>
+          <ul>
+            <li>asks you to pay with <strong>gift cards, Bitcoin, a wire transfer, Zelle or cash</strong></li>
+            <li>says you'll be <strong>arrested</strong> or lose your benefits</li>
+            <li>says it's a <strong>grandchild in trouble</strong> who needs money</li>
+            <li>tells you to <strong>keep it a secret</strong></li>
+            <li>asks for a <strong>code</strong> sent to your phone, or your passwords</li>
+            <li>wants to get into your <strong>computer</strong></li>
+          </ul>
+          <p>Then call the real company using the number on your card or bill.</p>
+        </details>
 
-    <section class="block" id="family">
-      <h2>Not sure? Ask family first.</h2>
-      <div class="row" id="family-buttons"></div>
-      <p class="hint" id="family-hint"></p>
-    </section>
+        <details class="setup" id="setup">
+          <summary>Set up the family contact</summary>
+          <p class="hint">This is saved only on this phone.</p>
+          <label for="contact-name">Name (who should she call?)</label>
+          <input id="contact-name" type="text" autocomplete="off" placeholder="Example: Sam">
+          <label for="contact-phone">Phone number</label>
+          <input id="contact-phone" type="tel" autocomplete="off" placeholder="Example: 509-555-0123">
+          <button class="btn" type="button" id="save-contact">Save</button>
+          <p id="saved-note" class="hint" role="status"></p>
+        </details>
 
-    <details>
-      <summary>Hang up right away if the caller…</summary>
-      <ul>
-        <li>asks you to pay with <strong>gift cards, Bitcoin, a wire transfer, Zelle or cash</strong></li>
-        <li>says you'll be <strong>arrested</strong> or lose your benefits</li>
-        <li>says it's a <strong>grandchild in trouble</strong> who needs money</li>
-        <li>tells you to <strong>keep it a secret</strong></li>
-        <li>asks for a <strong>code</strong> sent to your phone, or your passwords</li>
-        <li>wants to get into your <strong>computer</strong></li>
-      </ul>
-      <p>Then call the real company using the number on your card or bill.</p>
-    </details>
+        <details>
+          <summary>Try an example</summary>
+          <p class="hint">Tap one to see how the checker works.</p>
+          <div class="examples" id="examples"></div>
+        </details>
 
-    <details class="setup" id="setup">
-      <summary>Set up the family contact</summary>
-      <p class="hint">This is saved only on this phone.</p>
-      <label for="contact-name">Name (who should she call?)</label>
-      <input id="contact-name" type="text" autocomplete="off" placeholder="Example: Sam">
-      <label for="contact-phone">Phone number</label>
-      <input id="contact-phone" type="tel" autocomplete="off" placeholder="Example: 509-555-0123">
-      <button class="btn" type="button" id="save-contact">Save</button>
-      <span id="saved-note" class="hint" role="status"></span>
-    </details>
+        <details>
+          <summary>Put this on the home screen</summary>
+          <p><strong>iPhone:</strong> in Safari, tap the Share button (square with an arrow), then <em>Add to Home Screen</em>.</p>
+          <p><strong>Android:</strong> in Chrome, tap the ⋮ menu, then <em>Add to Home screen</em>.</p>
+        </details>
 
-    <details>
-      <summary>Try an example</summary>
-      <p class="hint">Tap one to see how the checker works.</p>
-      <div class="examples" id="examples"></div>
-    </details>
-
-    <details>
-      <summary>Put this on the home screen</summary>
-      <p><strong>iPhone:</strong> in Safari, tap the Share button (square with an arrow), then <em>Add to Home Screen</em>.</p>
-      <p><strong>Android:</strong> in Chrome, tap the ⋮ menu, then <em>Add to Home screen</em>.</p>
-    </details>
-
-    <p class="hint">
-      This checker runs on this phone only. Nothing you type is sent anywhere or saved.
-      No checker is perfect: if money or personal information is involved, ask family first.
-    </p>
+        <p class="hint">
+          Messages are checked on this phone. Nothing you type is sent anywhere or saved.
+          No checker is perfect: if money or personal information is involved, ask family first.
+        </p>
+      </div>
+    </div>
   </main>
 
   <footer class="site">
-    <a href="./">About this project</a>
+    <div class="wrap"><a href="./">About this project</a></div>
   </footer>
 
   <script src="js/rules.js"></script>

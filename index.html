@@ -3,90 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ask Before You Answer — a scam checker for my grandma</title>
+  <title>Ask Before You Answer: a scam checker for my grandma</title>
   <meta name="description" content="A simple, big-text scam checker that helps my grandma tell scam texts and calls from real ones.">
+  <meta name="theme-color" content="#0d2c66">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site">
-    <a class="brand" href="./">Ask Before You Answer</a>
-    <a class="btn secondary" href="check.html">Open the checker</a>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Ask Before You Answer</h1>
+      <p>A scam checker for my grandma. She pastes in a strange message and gets a plain answer in big words.</p>
+      <a class="btn on-blue" href="check.html">Open the scam checker</a>
+    </div>
   </header>
 
   <main>
-    <h1>Ask Before You Answer</h1>
-
     <!-- THE PROBLEM: write these three lines yourself, in your own words (no AI) -->
-    <section class="block" id="problem">
-      <div class="label">The problem</div>
-      <dl class="statement">
-        <dt>The problem:</dt>
-        <dd><span class="todo">WRITE IN YOUR OWN WORDS: what's slow, broken or missing, and for whom.</span></dd>
-
-        <dt>How I found it:</dt>
-        <dd><span class="todo">WRITE IN YOUR OWN WORDS: what you noticed and how you know it's real.</span></dd>
-
-        <dt>What "fixed" looks like:</dt>
-        <dd><span class="todo">WRITE IN YOUR OWN WORDS: how you'd know it worked.</span></dd>
-      </dl>
+    <section class="band" id="problem">
+      <div class="wrap">
+        <h2>The problem</h2>
+        <dl class="statement">
+          <div>
+            <dt>The problem:</dt>
+            <dd><span class="todo">WRITE IN YOUR OWN WORDS: what's slow, broken or missing, and for whom.</span></dd>
+          </div>
+          <div>
+            <dt>How I found it:</dt>
+            <dd><span class="todo">WRITE IN YOUR OWN WORDS: what you noticed and how you know it's real.</span></dd>
+          </div>
+          <div>
+            <dt>What "fixed" looks like:</dt>
+            <dd><span class="todo">WRITE IN YOUR OWN WORDS: how you'd know it worked.</span></dd>
+          </div>
+        </dl>
+      </div>
     </section>
 
     <!-- THE SOLUTION -->
-    <section class="block" id="solution">
-      <div class="label">The solution</div>
-      <h2>A scam checker built for my grandma</h2>
-      <p>
-        When a text or phone call seems strange, she opens the checker from an icon on her phone,
-        pastes in the message (or types what the caller asked for), and taps <strong>Check it</strong>.
-        In big, plain words it tells her:
-      </p>
-      <ul>
-        <li><strong>🔴 Likely a scam</strong>: don't reply, don't click, delete it.</li>
-        <li><strong>🟡 Be careful</strong>: call the company using the number on your card or bill, not the one in the message.</li>
-        <li><strong>🟢 No warning signs found</strong>: still check with family if money is involved.</li>
-      </ul>
-      <p>It also tells her <em>why</em>, and has big buttons to call or text me if she's unsure.</p>
+    <section class="band tint" id="solution">
+      <div class="wrap">
+        <div class="demo">
+          <div>
+            <h2>The solution</h2>
+            <p>
+              When a text or phone call seems strange, she opens the checker on her phone, pastes in the
+              message (or types what the caller asked for), and taps <strong>Check it</strong>.
+            </p>
+            <p>
+              It tells her what to do and <strong>why</strong>, and has big buttons to call or text me if
+              she's unsure.
+            </p>
+            <a class="btn" href="check.html">Try the scam checker</a>
+          </div>
 
-      <a class="btn wide" href="check.html">Open the Scam Checker</a>
+          <div class="phone" role="img" aria-label="Example: a fake USPS text about a package, and the checker's answer, This looks like a scam.">
+            <div class="from">Text from an unknown number</div>
+            <div class="bubble">USPS: Your package could not be delivered. Update your address within 24 hours: usps-redelivery.top</div>
+            <div class="answer">
+              <strong>
+                <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3h18l12 12v18L33 45H15L3 33V15z" fill="#fff"/><path d="M24 12v15M24 34v2" stroke="#b3201a" stroke-width="5" stroke-linecap="round"/></svg>
+                This looks like a SCAM
+              </strong>
+              <span>Do not reply. Do not tap any links. Delete it.</span>
+            </div>
+          </div>
+        </div>
 
-      <h3>What it checks</h3>
-      <ul>
-        <li><strong>Hard rules:</strong> requests for gift cards, crypto, wire transfers, verification codes, passwords or remote access to a computer are always flagged as a scam. Real companies don't ask for these.</li>
-        <li><strong>Warning signs:</strong> urgency and threats, prizes, "your account is locked," failed package deliveries, unpaid tolls, "new phone number" messages, requests to keep it secret, and more.</li>
-        <li><strong>Links:</strong> fake look-alike websites (like <code>usps-redelivery.com</code> or <code>amaz0n-help.net</code>), shortened links that hide where they go, and risky web addresses.</li>
-      </ul>
-      <p class="hint">
-        Privacy: the checker runs entirely on her phone. Nothing she types is sent anywhere or saved.
-      </p>
+        <ul class="answers">
+          <li class="red">
+            <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3h18l12 12v18L33 45H15L3 33V15z" fill="#fff"/><path d="M24 12v15M24 34v2" stroke="#b3201a" stroke-width="5" stroke-linecap="round"/></svg>
+            <h3>Looks like a scam</h3>
+            <p>Don't reply, don't tap anything, delete it.</p>
+          </li>
+          <li class="amber">
+            <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 45 42H3z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M24 18v11M24 35.5v1" stroke="#8a5200" stroke-width="5" stroke-linecap="round"/></svg>
+            <h3>Be careful</h3>
+            <p>Call the company using the number on your card or bill, not the one in the message.</p>
+          </li>
+          <li class="green">
+            <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff"/><path d="M24 22v13M24 13v1" stroke="#1b6b3c" stroke-width="5" stroke-linecap="round"/></svg>
+            <h3>No warning signs found</h3>
+            <p>Still check with family first if it asks for money.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-      <h3>How this was made</h3>
-      <p class="hint">
-        The website's code was written with help from Claude Code (AI). The problem statement and the
-        "Did it work?" section are in my own words.
-      </p>
+    <section class="band" id="how">
+      <div class="wrap">
+        <h2>What it checks</h2>
+        <div class="checks">
+          <div>
+            <h3>Things real companies never ask for</h3>
+            <p>Gift cards, crypto, wire transfers, verification codes, passwords or control of her computer. Any of these is always marked as a scam.</p>
+          </div>
+          <div>
+            <h3>Common scam tricks</h3>
+            <p>Rushing, threats, prizes, locked accounts, missed packages, unpaid tolls, "new phone number" texts and asking her to keep a secret.</p>
+          </div>
+          <div>
+            <h3>Fake links</h3>
+            <p>Look-alike websites such as <code>usps-redelivery.com</code> or <code>amaz0n-help.net</code>, and short links that hide where they go.</p>
+          </div>
+        </div>
+        <div class="notes">
+          <p><strong>Privacy:</strong> messages are checked on her phone. Nothing she types is sent anywhere or saved.</p>
+          <p><strong>How this was made:</strong> the website's code was written with help from Claude Code (AI). The problem statement and the "Did it work?" section are in my own words.</p>
+        </div>
+      </div>
     </section>
 
     <!-- DID IT WORK? write this yourself after testing with your grandma -->
-    <section class="block" id="did-it-work">
-      <div class="label">Did it work?</div>
-      <dl class="statement">
-        <dt>How it was used, and by whom:</dt>
-        <dd><span class="todo">WRITE IN YOUR OWN WORDS after testing with your grandma.</span></dd>
-
-        <dt>Did it fix the problem? How do I know?</dt>
-        <dd><span class="todo">WRITE IN YOUR OWN WORDS: results, e.g. how many test messages she sorted correctly.</span></dd>
-
-        <dt>What I changed after testing:</dt>
-        <dd><span class="todo">WRITE IN YOUR OWN WORDS: at least one change based on what you saw.</span></dd>
-      </dl>
+    <section class="band tint" id="did-it-work">
+      <div class="wrap">
+        <h2>Did it work?</h2>
+        <dl class="statement">
+          <div>
+            <dt>How it was used, and by whom:</dt>
+            <dd><span class="todo">WRITE IN YOUR OWN WORDS after testing with your grandma.</span></dd>
+          </div>
+          <div>
+            <dt>Did it fix the problem? How do I know?</dt>
+            <dd><span class="todo">WRITE IN YOUR OWN WORDS: results, e.g. how many test messages she sorted correctly.</span></dd>
+          </div>
+          <div>
+            <dt>What I changed after testing:</dt>
+            <dd><span class="todo">WRITE IN YOUR OWN WORDS: at least one change based on what you saw.</span></dd>
+          </div>
+        </dl>
+      </div>
     </section>
   </main>
 
   <footer class="site">
-    <div class="name">Tre Morse</div>
-    <div>BMIS 235 Final Project · Gonzaga University</div>
+    <div class="wrap">
+      <div class="name">Tre Morse</div>
+      <div>BMIS 235 Final Project, Gonzaga University</div>
+    </div>
   </footer>
 </body>
 </html>
