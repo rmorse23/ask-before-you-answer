@@ -17,7 +17,12 @@
   // Phrases like "we will never ask for your code" are what REAL companies say.
   const NEGATED_ASK = /\b(never|will not|won't|wont|don'?t|do not|not)\b[^.!?\n]{0,30}\b(ask|share|give|send|request|tell|call)/i;
 
-  const ASK_WORDS = /\b(confirm|verify|provide|send|enter|update|give|tell|need|reply|read|share|text|forward)\b/i;
+  // Skip only the sentences that say that, and still check the rest of the message.
+  // (A scammer can write "don't tell anyone" and then ask for a password.)
+  const withoutWarnings = (t) =>
+    (t.match(/[^.!?;]+[.!?;]*\s*/g) || []).filter((sentence) => !NEGATED_ASK.test(sentence)).join("");
+
+  const ASK_WORDS = /\b(confirm|verify|provide|send|enter|update|give|tell|need|reply|read|share|text|forward|asks\s+for|asking\s+for|asked\s+(me|us|her|him)\s+for|wants?\s+(my|your|the)|wanted\s+my)\b/i;
 
   // ---------- HARD RULES: any match means scam ----------
   const HARD_RULES = [
@@ -44,18 +49,39 @@
     {
       title: "Asks you to share a code sent to your phone",
       explain: "That code opens your account. Never share it.",
-      test: (t) =>
-        !NEGATED_ASK.test(t) &&
-        (/\b(send|text|tell|read|give|forward|reply\s+with|share)\b[^.!?\n]{0,30}\b(code|pin|passcode|one[-\s]?time)\b/i.test(t) ||
-          /\bwhat('?s|\s+is)\s+the\s+code\b|\bread\s+(me\s+)?the\s+(code|numbers)\b/i.test(t)),
+      test: (message) => {
+        const t = withoutWarnings(message);
+        return (
+          /\b(send|text|tell|read|give|forward|reply\s+with|share)\b(?!\s+you\b)[^.!?\n]{0,30}\b(code|pin|passcode|one[-\s]?time)\b/i.test(t) ||
+          /\bwhat('?s|\s+is)\s+the\s+code\b|\bread\s+(me\s+)?the\s+(code|numbers)\b/i.test(t)
+        );
+      },
     },
     {
       title: "Asks for passwords or personal numbers",
       explain: "Real companies don't ask for these by text or phone.",
+      test: (message) => {
+        const t = withoutWarnings(message);
+        return /\b(password|social\s+security(\s+number)?|ssn|bank\s+account\s+number|routing\s+number|(credit|debit)\s+card\s+number|card\s+number|medicare\s+(number|card)|pin\s+number|maiden\s+name)\b/i.test(t) && ASK_WORDS.test(t);
+      },
+    },
+    {
+      title: "Says your Social Security number is suspended",
+      explain: "Social Security numbers can't be suspended.",
+      test: (t) => /\b(ssn|social\s+security(\s+number)?)\b[^.!?\n]{0,30}\b(suspended|blocked|frozen|deactivated|cancell?ed)\b/i.test(t),
+    },
+    {
+      title: "Wants you to move your money to a \"safe\" account",
+      explain: "Banks never ask you to do this.",
+      test: (t) => /\b(move|moving|transfer|transferring|put)\b[^.!?\n]{0,30}\b(money|funds|savings)\b[^.!?\n]{0,30}\b(safe|secure|protected)\s+account\b/i.test(t),
+    },
+    {
+      title: "Wants someone to pick up cash or gold",
+      explain: "Real banks and police never send someone to collect money.",
       test: (t) =>
-        !NEGATED_ASK.test(t) &&
-        /\b(password|social\s+security(\s+number)?|ssn|bank\s+account\s+number|routing\s+number|(credit|debit)\s+card\s+number|card\s+number|medicare\s+(number|card)|pin\s+number|maiden\s+name)\b/i.test(t) &&
-        ASK_WORDS.test(t),
+        /\b(cash|gold|money)\b/i.test(t) &&
+        (/\bcourier\b/i.test(t) ||
+          (/\b(withdraw|take\s+out|hand\s+over)\b/i.test(t) && /\b(come|coming)\s+to\s+(my|your|the)\s+(house|home|door)\b/i.test(t))),
     },
     {
       title: "Wants to get into your computer",
@@ -168,7 +194,8 @@
       points: 3,
       title: "Tells you to reply \"Y\" or copy a link",
       explain: "This is a trick to get you to open a bad link.",
-      test: (t) => /\breply\s+["“'‘]?y["”'’]?(\s|$|[.,!])/i.test(t) || /\b(copy|reopen|re-open)\s+(the\s+|this\s+)?link\b|\bopen\s+(it|the\s+link)\s+in\s+(your|the)\s+browser\b/i.test(t),
+      // Real appointment reminders also say "reply Y", so that only counts next to a link.
+      test: (t) => (/\breply\s+["“'‘]?y["”'’]?(\s|$|[.,!])/i.test(t) && (/\blink\b/i.test(t) || findLinks(t).length > 0)) || /\b(copy|reopen|re-open)\s+(the\s+|this\s+)?link\b|\bopen\s+(it|the\s+link)\s+in\s+(your|the)\s+browser\b/i.test(t),
     },
     {
       points: 1,
