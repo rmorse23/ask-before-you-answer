@@ -1,6 +1,6 @@
 # Ask Before You Answer
 
-A big-text scam checker that helps my grandma tell scam texts and calls from real ones.
+A big-text scam checker that helps my grandma tell scam texts from real ones.
 Final project for BMIS 235.
 
 - `index.html`: project home page (The Problem, The Solution, Did It Work?)

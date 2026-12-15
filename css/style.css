@@ -2,13 +2,13 @@
    Blue is the site's own color. Red, amber and green are only ever used for answers. */
 :root {
   color-scheme: light;
-  --ink: #14213a;
-  --muted: #4a5670;
+  --ink: #241a30;
+  --muted: #5c5368;
   --page: #ffffff;
-  --tint: #edf3fc;
-  --line: #cbd7ea;
-  --blue: #17479e;
-  --blue-deep: #0d2c66;
+  --tint: #f5f0fa;
+  --line: #ddd1ea;
+  --blue: #5b2a86;
+  --blue-deep: #361650;
   --red: #b3201a;
   --red-tint: #fdeeec;
   --amber: #8a5200;
@@ -123,7 +123,7 @@ a.small-btn { display: inline-flex; align-items: center; text-decoration: none; 
 }
 .phone .from { color: var(--muted); text-align: center; font-size: 0.8rem; margin-bottom: 0.6rem; }
 .phone .bubble {
-  background: #e6e9ef; border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+  background: #ece8f0; border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
   padding: 0.7rem 0.85rem; margin-right: 1.4rem; overflow-wrap: anywhere;
 }
 .phone .answer { margin-top: 1rem; border-radius: 14px; overflow: hidden; border: 2px solid var(--red); }
@@ -159,10 +159,10 @@ label { display: block; font-weight: 700; }
 label.big { font-size: 1.2rem; margin-bottom: 0.5rem; }
 textarea, input {
   display: block; width: 100%; font: inherit; color: var(--ink); background: #fff;
-  border: 2px solid #8494b3; border-radius: 12px; padding: 0.75rem;
+  border: 2px solid #9a8cab; border-radius: 12px; padding: 0.75rem;
 }
 textarea { min-height: 8.5rem; resize: vertical; }
-textarea::placeholder, input::placeholder { color: #5f6b84; opacity: 1; }
+textarea::placeholder, input::placeholder { color: #6b6078; opacity: 1; }
 textarea:focus, input:focus { border-color: var(--blue); }
 .hint { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
 
@@ -192,7 +192,7 @@ textarea:focus, input:focus { border-color: var(--blue); }
 .result h3:first-child { margin-top: 0; }
 .result ul { list-style: none; padding: 0; }
 .result li { padding: 0.7rem 0; }
-.result li + li { border-top: 2px solid rgba(20, 33, 58, 0.12); }
+.result li + li { border-top: 2px solid rgba(36, 26, 48, 0.12); }
 .result li strong { display: block; }
 .result ul.do { list-style: disc; padding-left: 1.3rem; font-weight: 700; font-size: 1.2rem; line-height: 1.35; }
 .result ul.do li { padding: 0.25rem 0; border: 0; }
@@ -210,7 +210,7 @@ details li + li { margin-top: 0.35rem; }
 .examples { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
 /* ---------- Footer ---------- */
-footer.site { background: var(--blue-deep); color: #d5e0f5; padding: 1.8rem 0 2.2rem; }
+footer.site { background: var(--blue-deep); color: #e6dcf2; padding: 1.8rem 0 2.2rem; }
 footer.site .name { color: #fff; font-weight: 750; font-size: 1.3rem; }
 footer.site a { color: #fff; }
 

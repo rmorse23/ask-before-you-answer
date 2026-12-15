@@ -3,8 +3,8 @@
   "short_name": "Scam Check",
   "start_url": "check.html",
   "display": "standalone",
-  "background_color": "#edf3fc",
-  "theme_color": "#0d2c66",
+  "background_color": "#f5f0fa",
+  "theme_color": "#361650",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
