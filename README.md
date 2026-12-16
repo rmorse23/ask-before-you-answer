@@ -10,6 +10,5 @@ Final project for BMIS 235.
 - `js/check.js`: the checker page behavior
 
 Everything runs in the browser. Nothing typed into the checker is sent anywhere or saved.
-The family contact's name and number are saved only in that phone's browser, never in this repo.
 
 Plain HTML, no build step. Hosted on Cloudflare Workers.

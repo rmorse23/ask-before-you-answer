@@ -98,7 +98,6 @@
     card.setAttribute("tabindex", "-1");
     card.focus({ preventScroll: true });
     card.scrollIntoView({ behavior: "smooth", block: "start" });
-    renderFamily();
   }
 
   form.addEventListener("submit", (e) => {
@@ -110,61 +109,6 @@
     box.value = "";
     resultEl.innerHTML = "";
     box.focus();
-  });
-
-  // ----- Family contact (saved only in this browser) -----
-  const KEY = "abya-contact";
-
-  function getContact() {
-    try {
-      return JSON.parse(localStorage.getItem(KEY)) || null;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function renderFamily() {
-    const wrap = $("family-buttons");
-    const hint = $("family-hint");
-    wrap.innerHTML = "";
-    const c = getContact();
-    if (!c || !c.phone) {
-      hint.textContent = "Tip: set up a family contact below so she can call or text them with one tap.";
-      return;
-    }
-    hint.textContent = "";
-    const name = c.name || "family";
-    const call = el("a", "btn", "Call " + name);
-    call.href = "tel:" + c.phone;
-    const msg = box.value.trim();
-    const body = "Can you check this message for me?" + (msg ? "\n\n" + msg.slice(0, 600) : "");
-    const text = el("a", "btn secondary", "Text " + name);
-    text.href = "sms:" + c.phone + "?&body=" + encodeURIComponent(body);
-    wrap.append(call, text);
-  }
-
-  const nameInput = $("contact-name");
-  const phoneInput = $("contact-phone");
-  const existing = getContact();
-  if (existing) {
-    nameInput.value = existing.name || "";
-    phoneInput.value = existing.phone || "";
-  }
-
-  $("save-contact").addEventListener("click", () => {
-    const phone = phoneInput.value.replace(/[^\d+]/g, "");
-    const name = nameInput.value.trim().slice(0, 40);
-    if (phone.replace(/\D/g, "").length < 7) {
-      $("saved-note").textContent = " Please enter a full phone number.";
-      return;
-    }
-    localStorage.setItem(KEY, JSON.stringify({ name, phone }));
-    $("saved-note").textContent = " Saved on this phone.";
-    renderFamily();
-  });
-
-  box.addEventListener("input", () => {
-    if (getContact()) renderFamily();
   });
 
   // ----- Bigger text toggle (remembered) -----
@@ -203,6 +147,4 @@
     sizeBtn.hidden = true;
     document.documentElement.classList.add("presenting");
   }
-
-  renderFamily();
 })();
